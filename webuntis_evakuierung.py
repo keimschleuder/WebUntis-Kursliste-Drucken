@@ -21,8 +21,10 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 
 from login import SERVER, SCHOOL, USERNAME, PASSWORD, USERAGENT, DRUCKER
 
-jetzt = datetime.now()
-heute = date.today()
+# jetzt = datetime.now()
+# heute = date.today()
+jetzt = datetime(2026, 12, 10, 10, 0)
+heute = jetzt.date()
 sicher = True
 
 def formatiere_klassen(klassen):
