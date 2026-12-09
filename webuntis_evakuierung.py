@@ -6,7 +6,7 @@ Installation:
     pip install webuntis tabulate reportlab pywin32
 """
 
-from datetime import datetime, date
+from datetime import datetime
 import os
 import sys
 
@@ -21,8 +21,8 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 
 from login import SERVER, SCHOOL, USERNAME, PASSWORD, USERAGENT, DRUCKER
 
-jetzt = datetime.now()
-heute = date.today()
+jetzt = datetime(2026, 12, 10, 10, 0)
+heute = jetzt.date()
 sicher = True
 
 def formatiere_klassen(klassen):
@@ -48,18 +48,18 @@ def hole_aktuelle_kurse():
     zeilen = []
 
     try:
-        alle_klassen = session.klassen()
+        alle_lehrer = session.teachers()
 
-        for klasse in alle_klassen:
+        for lehrkraft in alle_lehrer:
             try:
-                stundenplan = session.timetable(klasse=klasse, start=heute, end=heute)
+                stundenplan = session.timetable(teacher=lehrkraft, start=heute, end=heute)
             except Exception as e:
-                print(f"Warnung: Stundenplan für Klasse {klasse.name} nicht abrufbar: {e}", file=sys.stderr)
+                print(f"Warnung: Stundenplan für Lehrer {lehrkraft.title} nicht abrufbar: {e}", file=sys.stderr)
                 sicher = False
                 continue
 
             for periode in stundenplan:
-                # Bereits erfasste (klassenübergreifende) Kurse nicht doppelt aufnehmen
+                # Bereits erfasste (lehrerübergreifende) Kurse nicht doppelt aufnehmen
                 if periode.id in gesehene_ids:
                     continue
 
