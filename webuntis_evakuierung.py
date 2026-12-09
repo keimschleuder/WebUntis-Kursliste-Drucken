@@ -69,7 +69,7 @@ def hole_aktuelle_kurse():
 
                 gesehene_ids.add(periode.id)
 
-                lehrer = ", ".join(l.title for l in periode.teachers) or "-"
+                lehrer = ", ".join(l.name for l in periode.teachers) or "-"
                 klassen_namen = formatiere_klassen(periode.klassen)
                 faecher = ", ".join(f.name for f in periode.subjects) or "-"
                 raeume = ", ".join(r.name for r in periode.rooms) or "-"
